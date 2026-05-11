@@ -41,8 +41,8 @@ document.addEventListener('DOMContentLoaded', () => {
   function setApiStatus() {
     if (!apiStatus) return;
     const hasKey = !!window.API.getKey();
-    apiStatus.className = `badge ${hasKey ? 'badge-success' : 'badge-warning'}`;
-    apiStatus.textContent = hasKey ? 'API ready' : 'API key needed';
+    apiStatus.className = `badge ${hasKey ? 'badge-success' : 'badge-info'}`;
+    apiStatus.textContent = hasKey ? 'API ready' : 'Offline ready';
   }
 
   function updateCharCount() {
@@ -102,13 +102,6 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    if (!window.API.getKey()) {
-      UI.showToast('Please set your Gemini API key', 'warning');
-      if (keyOverlay) keyOverlay.style.display = 'flex';
-      setApiStatus();
-      return;
-    }
-
     const requestId = ++activeRequest;
     translateBtn.disabled = true;
     translateBtn.innerHTML = '<i class="ph ph-spinner animate-spin"></i> Translating...';
@@ -136,7 +129,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       saveHistory(text, result, sourceName, targetName);
-      if (!isLive) UI.showToast('Translation ready', 'success');
+      if (!isLive) UI.showToast(result.appliedTone === 'offline' ? 'Offline translation ready' : 'Translation ready', 'success');
     } catch (err) {
       if (requestId !== activeRequest) return;
       console.error(err);
@@ -151,7 +144,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   if (keyOverlay && saveKeyBtn) {
-    if (!window.API.getKey()) keyOverlay.style.display = 'flex';
     saveKeyBtn.addEventListener('click', () => {
       if (!keyInput.value.trim()) return;
       window.API.setKey(keyInput.value.trim());

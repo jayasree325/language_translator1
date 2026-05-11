@@ -60,11 +60,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const message = text.trim();
     if (!message) return;
 
-    if (!window.API.getKey()) {
-      UI.showToast('Please set your Gemini API key in the Translator page', 'warning');
-      return;
-    }
-
     const isP1 = senderId === 'p1';
     const sourceLangEl = isP1 ? p1Lang : p2Lang;
     const targetLangEl = isP1 ? p2Lang : p1Lang;
